@@ -1,0 +1,2 @@
+sector intervals 35 bounds 1.427743498428872 -0.5686075272331614 depth 8
+Left comparison passed.

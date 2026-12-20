@@ -1,0 +1,1339 @@
+\input{style}
+\usepackage{tikz}
+\hypersetup{pdftitle={The first eighty lengths and near ties for spaced big-descent ratios}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\newcommand{\ev}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\m}{\mathcal M}
+\newcommand{\cst}{C_*}
+\newcommand{\de}{\delta}
+\newcommand{\lgg}{\mathcal L}
+\DeclareMathOperator{\Var}{Var}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The first eighty lengths and near ties for\\[3pt]
+spaced big-descent ratios\par}
+\draft
+\end{center}
+\begin{abstract}
+For a pair of avoided permutation patterns, rank the lengths by a
+ratio of three equally spaced big-descent counts at a fixed distance
+from the end of a row. The first eighty lengths all have the same
+residue modulo three, and eighty is best possible. We give a uniform
+asymptotic formula with bounded error for the length of this initial
+block and a triangular limiting law for its rounding error at fixed spacing.
+We prove a transition in the number of spacings for which the best two
+values are close. Below a square-root scale the normalized count
+has an inverse-square tail. At the critical scale it has a bounded
+nonconstant law given by the occupation of a family of shrinking
+arcs. Above that scale the count concentrates. All three laws have
+the same mean. We prove convergence of the second moments in the
+bounded regimes. In the range $1/3<\sigma<1/2$ we obtain the
+constant term after logarithmic growth of the variance and evaluate
+a range of higher moments. An explicit function describes the
+largest counts on a second scale. The argument combines a uniform formula for the
+height difference with a count of lattice points near a curved
+graph with a varying displacement.
+\end{abstract}
+
+\section{Lengths and near ties}
+Write $b_{n,k}$ for the number of permutations of length $n$
+avoiding $123$ and $132$ with $k$ big descents, that is, indices $i$
+with $\pi_i>\pi_{i+1}+1$. By Elizalde, Rivera and Zhuang
+\cite[Theorem 1.2 and Lemmas 3.6, 3.9]{ERZ}, the pairs
+$\{123,213\}$ and $\{132,213\}$ give the same array. One can also
+count binary words of length $n$ ending in $1$ with $k$ occurrences
+in total of $10$ and $011$, allowing overlaps. The support ends at
+$d_n=\lfloor(2n-2)/3\rfloor$.
+
+Fix the distance $a=d_n-k\ge1$ and a spacing $1\le j\le a$.
+Over all lengths with $k=d_n-a\ge j$, order the numbers
+\begin{equation}\label{ratio}
+ \frac{b_{n,k-j}b_{n,k+j}}{b_{n,k}^2}
+\end{equation}
+from the top, retaining multiplicities. Write $G^{\rm all}_{a,j}$
+for the logarithm of the largest divided by the second largest.
+A tie between two lengths gives zero. For a fixed length, strict
+log-concavity concerns whether \eqref{ratio} is less than one
+\cite{Oct,Schubr}. Here the varying quantity is the length itself.
+
+The slack $r=2n-2-3k$ takes three values $3a,3a+1,3a+2$.
+On any one of these rays write $Q_{r,j}(k)$ for \eqref{ratio} and
+$G_{r,j}$ for the logarithmic gap restricted to the ray. The admissible
+$k$ are the integers $k\ge j$ with $k\equiv r\bmod 2$.
+The shape theorem of \cite{Spaced} gives strict increase followed
+by strict decrease, with a possible adjacent tie at the top.
+It places every global maximizer on $r=3a+2$. How far down the
+ranking does that ray retain its lead?
+
+\begin{theorem}\label{eighty}
+For every $r\ge3j\ge3$, at least eighty distinct columns on ray
+$r+1$ give values strictly greater than the maximum on ray $r$.
+Consequently at fixed $a,j$ the first eighty lengths all have
+slack $3a+2$, or equivalently $n\equiv2\bmod 3$.
+Both constants are sharp, already at $a=4$, $j=1$.
+\end{theorem}
+In particular
+\begin{equation}\label{all}
+ G^{\rm all}_{a,j}=G_{3a+2,j}\quad(1\le j\le a),
+\end{equation}
+and the leading two lengths always differ by three.
+Section~\ref{ranks} proves the finite bound and shows how the
+number of leaders grows. We turn first to the gap within this block.
+
+Let $\dist{t}$ denote distance to $\Z$, and let $U$ be uniform on
+$\tor=\R/\Z$. Two constants defined in Section~\ref{local} are
+$\cst=0.2898600769\ldots$ and $\gamma=2.6640112361\ldots$.
+For $0<\sigma<1$, $y>0$, put $L=r^\sigma$ and define
+\[
+ \m_{r,\sigma}(y)=\frac1L\#
+ \left\{1\le j\le\lfloor r/3\rfloor:
+ G_{r,j}\le \cst\, y\,\frac{L^2}{r^3}\right\}.
+\]
+Thus $L$ measures the range of spacings on which the tolerance
+is comparable to the natural size of a gap. The count includes
+\emph{all} spacings, however large compared to $L$.
+
+\begin{theorem}\label{main}
+Choose an integer $r$ uniformly in $[R,2R)$, optionally in any one
+fixed arithmetic progression of positive density. As $R\to\infty$,
+for any finite list of pairs $(\sigma,y)$ the counts converge jointly
+in law to the following functions of the same $U$:
+\begin{equation}\label{limits}
+ Z_{\sigma,y}(U)=
+ \begin{cases}
+ \sqrt{y/\dist{U}},&0<\sigma<1/2,\\[3pt]
+ H_y(U)=\displaystyle\int_0^\infty
+ \ind_{\{x^2\dist{U-\gamma x^2}\le y\}}\,dx,&\sigma=1/2,\\
+ 2\sqrt{2y},&1/2<\sigma<1.
+ \end{cases}
+\end{equation}
+All means converge to $2\sqrt{2y}$. The function $H_y$ is continuous
+and nonconstant for every $y>0$. Equation~\eqref{all} holds, so that the
+same conclusions apply to the comparison of all lengths by taking
+$r=3a+2$. If $\sigma>2/3$, convergence to the constant is pointwise
+as $r\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{moments}
+In the setting of Theorem~\ref{main}, if $\sigma\ge1/2$ then
+\[
+ \ev\big|\m_{r,\sigma}(y)-Z_{\sigma,y}(U_r)\big|^2\longrightarrow0,
+ \qquad U_r=\alpha r+B_0\bmod1,
+\]
+where $\alpha,B_0$ are given in \eqref{constants}. In particular
+the variances converge to those of the corresponding laws.
+For $0<\sigma<1/2$ the variance tends to infinity. More precisely,
+for $1/3<\sigma<1/2$,
+\begin{equation}\label{logvar}
+ \Var\m_{r,\sigma}(y)= (1-2\sigma)y\log R +O(1).
+\end{equation}
+\end{theorem}
+
+Indeed the first law has $\prob(Z_{\sigma,y}>h)=\min(1,2y/h^2)$
+for $h>0$. Discarding large spacings on the basis of the limiting
+profile alone would give no control of second moments. The estimates
+below address these spacings before passing to the limit.
+The variance formula can be made precise. Put
+$\tau=\tau_r=r^{\sigma-1/2}$ in the subcritical range and write
+\begin{equation}\label{finlimit}
+ \begin{aligned}
+ f(v)&=\sqrt{\frac{v+\sqrt{v^2+4}}2}-\sqrt{(v-2)_+},\\
+ F_y(u)&=(y/\gamma)^{1/4}\,f\big(u/\sqrt{\gamma y}\big).
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\label{rare}
+Write $M=\m_{r,\sigma}(y)$ and assume $0<\sigma<1/2$.
+\begin{enumerate}
+\item For $H=H_R\to\infty$ with $H\sqrt{\tau_R}\to0$ and
+$H\le R^{\sigma-\epsilon}$ for some $\epsilon>0$,
+\[
+ \prob(M>H)\sim 2y/H^2.
+\]
+\item If $\sigma>1/6$, then for every $z>0$,
+\[
+ \lim_{R\to\infty}\ev\left[\frac{1}{\tau}
+ \ind_{\{\sqrt{\tau}M>z\}}\right]
+ =\big|\{u\in\R:F_y(u)>z\}\big|.
+\]
+\item If $\sigma>1/3$, then
+\begin{equation}\label{constant}
+ \begin{aligned}
+ \Var M={}&(1-2\sigma)y\log R\\
+ &+y\left[(1-2\sigma)(2\log2-1)+\pi/2-5-\log(4\gamma y)\right]+o(1).
+ \end{aligned}
+\end{equation}
+For each real $p$ with $2<p<1+(18\sigma-3)/(5-6\sigma)$ one has
+\[
+ \lim_{R\to\infty}\ev[\tau^{p/2-1}M^p]
+ =\int_{\R}F_y(u)^p\,du .
+\]
+\end{enumerate}
+\end{theorem}
+
+For example, the third moment formula holds for $13/30<\sigma<1/2$.
+The range of moments is a sufficient condition from the tail estimates.
+The laws in Theorems~\ref{main}--\ref{rare} concern near ties.
+No absence of exact ties is assumed or concluded.
+
+\begin{figure}[ht]
+\centering
+\input{profiles}
+\caption{The critical function $H_y(u)$ divided by its mean.
+The vertical scales differ. The change from a square-root singularity
+of the slope to a finite jump occurs at $\gamma y=1/4$.}
+\label{fig}
+\end{figure}
+
+\section{The gap between the two leaders}\label{local}
+\subsection{Inputs from the length problem}
+We record the precise results used from \cite{Spaced}, so the
+dependence on that work is explicit. Put $x=j/r$, $q=3x$ and
+$v=r/(r+3k)$. For $0\le u<1/\sqrt5$ set
+\[
+ s=1-5u^2,\quad v=\frac{u(s+8u)}{u(s+8u)+3s},\quad
+ \rho(v)=\frac{2u}{\sqrt{1-u^2}},\quad Y=\frac{1+u}{1-u}.
+\]
+The map $u\mapsto v$ increases from zero to one. Write
+\begin{align*}
+ g_0(v)&=2\ph(v)=\log\frac{Y^3}{(3Y-Y^2-1)^2},\\
+ g_1(v)&=\frac{-32u^2(5u-3)(125u^5-375u^4+200u^3-10u^2-45u-7)}
+ {s(25u^3-25u^2+15u+1)^2}.
+\end{align*}
+Use $\delta_b f(v)=f(v+b)+f(v-b)-2f(v)$ and
+$H_i(v,q)=\delta_{qv}g_i(v)/(2q^2v^2)$, continued at $q=0$.
+The forward step $\Delta$ adds two to $k$. The expansion and
+profile results in \cite[files \fl{locations.tex} and
+\fl{profiles.tex}]{Spaced} give
+\begin{equation}\label{step}
+ \frac{\Delta\log Q_{r,j}(k)}{2q^2v^2}
+ = H_0(v,q)+\frac{v}{r}H_1(v,q)+O(r^{-2})
+ \qquad(0.10\le v\le0.16).
+\end{equation}
+The error is uniform down to $j=1$. The unique zero
+$v=\chi(q)$ of $H_0$ lies strictly inside this interval for every
+$q\in[0,1]$, and $\partial_v H_0(\chi,q)>0$.
+The function $\chi$ is analytic across the closed interval, even
+near zero, and $(1/\chi)''<0$ throughout. The leading column $K$
+satisfies, with $\chi=\chi(q)$,
+\[
+ K=r\,t(q)+\beta(q)+1+\epsilon,\qquad
+ |\epsilon|\le1+O(1/r),\quad
+ t=\frac{\chi^{-1}-1}{3},\quad
+ \beta=\frac{H_1(\chi,q)}{3\chi\,\partial_v H_0(\chi,q)} .
+\]
+All $O$-constants below are independent of the spacings. Define
+\begin{align}
+ P(x)&=\frac{t(3x)-1}{2},\quad B(x)=\frac{\beta(3x)}2,\quad
+ \theta_{r,j}=rP(x)+B(x),\label{phase}\\
+ C(x)&=108\chi(3x)^4\partial_v H_0(\chi(3x),3x).
+ \label{scale}
+\end{align}
+Thus $P''<0$ and $C>0$ on $[0,1/3]$.
+
+\begin{lemma}\label{gap}
+Uniformly for $1\le j\le r/3$,
+\begin{equation}\label{gapformula}
+ G_{r,j}= C(x)\,\frac{j^2}{r^3}
+ \left(\dist{\theta_{r,j}}+O(1/r)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $k=r+2\ell$. When $|\ell-\theta_{r,j}|\le3$,
+Taylor expansion in \eqref{step}, using $dv/dk=-3v^2/r$, gives
+\[
+ \Delta\log Q_{r,j}(k)=-C(x)\frac{j^2}{r^3}
+ \left(\ell-\theta_{r,j}+O(1/r)\right).
+\]
+The constant term from $H_1$ cancels the displacement $\beta$.
+If $K=r+2m$, the location estimate gives
+$-O(1/r)\le m-\theta_{r,j}\le 1+O(1/r)$.
+Both neighbors exist for large $r$ and the better of them
+supplies the second value by the shape theorem. The smaller of the
+two adjacent drops therefore gives \eqref{gapformula}, including
+the case of a tie.
+\end{proof}
+
+Put $v_0=\chi(0)$. By evenness and
+$H_0(v,q)=\ph''(v)+q^2v^2\ph''''(v)/12+O(q^4)$ we have
+$P(x)=\alpha-\gamma x^2+O(x^4)$ and $B(x)=B_0+O(x^2)$, where
+\begin{equation}\label{constants}
+ \begin{aligned}
+ \alpha&=\frac{v_0^{-1}-4}{6},&
+ B_0&=\frac{g_1''(v_0)}{12v_0\ph'''(v_0)},\\
+ \gamma&=-\frac{\ph''''(v_0)}{8\ph'''(v_0)},&
+ \cst&=C(0)=108v_0^4\ph'''(v_0).
+ \end{aligned}
+\end{equation}
+Here $\alpha$ is algebraic irrational. Indeed $\ph''(v_0)=0$ gives
+\begin{align*}
+ 0={}&1875u^8-13000u^7+21500u^6-12600u^5+1050u^4\\
+ &\quad+840u^3-116u^2-72u+11=:p(u).
+\end{align*}
+Modulo 31, $X^{31^8}\equiv X\bmod p$ and
+$\gcd(X^{31^4}-X,p)=1$, by repeated powering. This proves
+irreducibility in degree eight and $v_0$ cannot be rational by the
+cubic defining $u$ in terms of $v_0$.
+
+\subsection{Excluding competitors from other rays}
+Let $M_{r,j}$ denote the maximum on one ray. The uniform height
+expansion in \cite[file \fl{distribution.tex}]{Spaced} reads
+\[
+ \log M_{r,j}=\log\frac{(r!)^2}{(r-3j)!(r+3j)!}
+   +rF(q)+D(q)+O(q^2/r),
+\]
+where $D$ is analytic and even near zero, and
+\[
+ F(q)=\frac{\delta_{q\chi}\mathcal A(\chi)}{\chi},\quad
+ \mathcal A(v)=\frac{1-v}3\ph(v)-v\log\rho(v)-v+v\log v.
+\]
+Both $D$ and $\mathcal A$ extend analytically through all endpoints
+used here. We have
+$\mathcal A'=-\ph/3-\log(\rho/v)$ and
+$\mathcal A-v\mathcal A'=\ph/3-v$. Since $\delta_{q\chi}\ph(\chi)=0$,
+the derivative of $\delta_{qv}\mathcal A(v)/v$ in $v$ vanishes
+at $\chi$. Thus
+\[
+ F-qF'=\delta_{q\chi}\mathcal A'(\chi)
+ =-\delta_{q\chi}\log(\rho/v)(\chi).
+\]
+For $r\ge3j+1$, Taylor expansion in $r$ at fixed $j$ now gives
+\begin{align}
+ \log\frac{M_{r,j}}{M_{r-1,j}}
+ &=-\log(1-q^2)+F(q)-qF'(q)+O(q^2/r)\notag\\
+ &=-\delta_{q\chi}\log\rho(\chi)+O(q^2/r).
+ \label{interray}
+\end{align}
+The factorial difference is exact, including when $q$ approaches one.
+The remainder bound follows from bounded $F''$ and $D'(q)=O(q)$.
+
+On $0<v\le0.32$ one has $(\log\rho)''\le-c$ for some $c>0$.
+In fact $u<0.3$ since $v(0.3)=59/169$. Differentiating
+$(\log\rho)'(v)$ in $u$ gives
+\[
+ \frac{(u+1)(5u-3)
+ (125u^6+150u^5-775u^4+820u^3-345u^2+86u+3)}
+ {3u^2(1-u)^2(25u^3-25u^2+15u+1)^2}.
+\]
+The sextic is positive since
+$86-345u+(820-775\cdot0.3)u^2>0$.
+Also $v'(u)>0$ and $(\log\rho)''\to-\infty$ as $v\downarrow0$.
+Thus the main term in \eqref{interray} is at least
+$c(q\chi)^2$. This dominates the $O(q^2/r)$ gap in
+Lemma~\ref{gap} on $r=3a+2$. Both competing rays are excluded
+by \eqref{interray} for all sufficiently large $a$. The next section
+proves \eqref{all} for every $a$.
+
+\section{How many lengths precede the other rays?}\label{ranks}
+For $r>3j$ put
+\[
+ T_{r,j}=\#\{k\ge j:\ k\equiv r\bmod 2,\ Q_{r,j}(k)>M_{r-1,j}\}.
+\]
+The shape theorem makes this set an interval on its lattice.
+For $r=3a+2$ it counts precisely the initial lengths of the
+leading ray above every competing length, since $M_{r-1,j}>M_{r-2,j}$.
+
+\subsection{The extent of the leading interval}
+Let $q=3j/r$ and use the functions of Section~\ref{local}. Define
+\[
+ \begin{aligned}
+ V(z)&=(4+6z)^{-1},&
+ h(z,q)&=2V(z)^2 H_0(V(z),q),\\
+ A(q)&=-\frac{\delta_{q\chi}\log\rho(\chi)}{q^2},&
+ c(q)&=C(q/3)/18,\qquad
+ b(q)=\tfrac16 h_{zz}(P(q/3),q).
+ \end{aligned}
+\]
+All are taken by continuity at zero. In particular $A(0)>0$.
+At the other end $A(q)=-\log(1-q^2)+O(1)$ as $q\uparrow1$.
+The functions $b,c$ are bounded, and $c$ and $A$ are bounded
+away from zero. Write
+\[
+ W=\sqrt{r A(q)/c(q)},\qquad
+ D_0=\theta_{r,j}+\tfrac12+\frac{b(q)A(q)}{2c(q)^2}.
+\]
+\begin{theorem}\label{extent}
+Uniformly for $1\le j<r/3$, as $r\to\infty$, the integers
+$\ell=(k-r)/2$ counted by $T_{r,j}$ contain those in
+$[D_0-W+\varepsilon,D_0+W-\varepsilon]$ and lie in
+$[D_0-W-\varepsilon,D_0+W+\varepsilon]$, where
+$\varepsilon=O((1+A(q))^{3/2}/\sqrt r)=o(1)$.
+In particular
+\[
+ T_{r,j}=2W+O(1).
+\]
+For any fixed $j$, under the sampling rule of Theorem~\ref{main},
+$T_{r,j}-2W$ converges to the triangular distribution of density
+$(1-|z|)_+$ on $[-1,1]$.
+\end{theorem}
+
+Thus at a fixed spacing the number of leaders grows on the scale
+$\sqrt r$. If $r-3j$ stays bounded the scale is $\sqrt{r\log r}$.
+The center correction in $D_0$ accounts for the asymmetry of the two
+ends of the interval.
+
+\begin{proof}
+For $\ell=(k-r)/2$ let $X=\ell-\theta_{r,j}-1/2$.
+In \eqref{step} we have $v=V(\ell/r)$ and
+$h_z(P(q/3),q)=-2c(q)$. Expand at $P(q/3)$, using the same
+cancellation of the constant correction as in Lemma~\ref{gap}.
+With $w=X+1/2$ this gives
+\[
+ \frac{\Delta\log Q_{r,j}}{q^2}
+ =-\frac{2c w}r+\frac{3b w^2}{r^2}
+ +O\left(\frac{1+|w|}{r^2}+\frac{|w|^3}{r^3}\right).
+\]
+The expansion is uniform on $|X|\le 2W+2$, since the limiting
+profile stays in the interior of the range of \eqref{step}.
+Sum from a maximizing column, where $X=O(1)$. The difference
+of $X^2$ is $2w$ and that of $X^3$ is $3w^2+1/4$. It follows that
+\[
+ q^{-2}\log\frac{Q_{r,j}(k)}{M_{r-1,j}}
+ = A-\frac{c X^2}{r}+\frac{bX^3}{r^2}
+     +O\left(\frac{(1+A)^2}{r}\right)
+\]
+by \eqref{interray}. At $X=\pm W+bA/(2c^2)$ the cubic and
+the first-order correction from the square cancel up to the displayed
+error. The absolute value of the derivative of the polynomial there is
+asymptotic to $2c W/r$ uniformly. A sufficiently large constant
+in $\varepsilon$ therefore gives the required signs at the nearest
+integers on the specified sides. The shape theorem supplies every
+other sign.
+
+For fixed $j$,
+\[
+ D_0=r\alpha+\mathrm{const}+O(r^{-1}),\qquad
+ W=\sqrt{A(0)/c(0)}\,\sqrt r+o(1).
+\]
+Their fractional parts are jointly uniform in the limit. Indeed a
+nonzero integer frequency in the first coordinate gives a bounded
+geometric sum before the second phase is inserted, and partial
+summation costs $O(\sqrt R)$. For the second phase alone, comparison
+with its integral costs $O(\sqrt R)$, and the integral has the same
+bound by substitution. The argument works on every fixed arithmetic
+progression since $\alpha$ is irrational. The integral matrix
+sending $(D_0,W)$ to $(D_0-W,D_0+W)$ has nonzero determinant and
+preserves uniform measure on the torus. Thus the endpoints avoid the
+shrinking ambiguity intervals with probability tending to one.
+Subtracting the two floors and then $2W$ leaves the difference of
+two asymptotically independent uniform fractional parts, as claimed.
+\end{proof}
+
+\subsection{The sharp finite bound}
+Put $q_r(k)=Q_{r,1}(k)$. The subscript distinguishes the
+one-step quotient from the real parameter $q$ above.
+Two estimates on this single quotient will suffice.
+\begin{lemma}\label{displacement}
+For every admissible $(r,k)$ with $r\ge3$,
+\begin{equation}\label{right}
+ q_{r+1}(k+113)>q_r(k).
+\end{equation}
+If in addition $k\ge1900$ and $r/k\le3/2$, then
+\begin{equation}\label{left}
+ \log\frac{q_{r+1}(k-45)}{q_r(k)}
+ +23\log\frac{q_r(k+2)}{q_r(k)}>0 .
+\end{equation}
+\end{lemma}
+We give the estimates and the finite certificate for this lemma
+in Appendix~\ref{cert}. Its first assertion also determines a sharp
+displacement, independently of ranks.
+
+\begin{proposition}\label{shiftthm}
+For positive odd $d$, the inequality
+$Q_{r+1,j}(k+d)>Q_{r,j}(k)$ holds for every admissible triple
+if and only if $d\le113$.
+\end{proposition}
+\begin{proof}
+By \cite{Spaced} the comparison for $d=1$ holds at $j=1$.
+The shape theorem and \eqref{right} give all intermediate odd
+displacements. The identity
+\begin{equation}\label{weight}
+ \log Q_{r,j}(k)=
+ \sum_{i=1-j}^{j-1}(j-|i|)\log q_{r-3i}(k+i)
+\end{equation}
+follows by collecting coefficients and gives the assertion at every
+spacing. Conversely, $q_{76}(516)<q_{75}(401)<q_{76}(514)$
+by integer evaluation. The shape theorem excludes every odd
+$d\ge115$ at the same $(r,k)=(75,401)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{eighty}]
+Use $r$ for the \emph{lower} slack, so we seek $T_{r+1,j}\ge80$.
+First take $r\ge1425$. Any maximizing column $k$ of the lower
+ray satisfies $k\ge5r/3$. Here are the details of this consequence
+of \cite{Spaced}. For $r\ge25000$ its ordering proof puts
+$r/(r+3k)\le.16$. For smaller $r$ its finite jump computation
+(\fl{jumps.py}, on all three residues) gives a nonincreasing
+maximizing column as $j$ increases. On the last spacing the
+maximizing length increases by 9 or 12 as $r$ increases by 3,
+so the column increases by at least 5. The three initial columns
+at $r=3,4,5$ are respectively $7,16,15$, as can also be verified
+by two neighboring comparisons.
+
+For each summand of \eqref{weight}, $k+i\ge4r/3\ge1900$ and
+$(r-3i)/(k+i)\le3/2$. Summing \eqref{left} with the indicated
+weights and using $Q_{r,j}(k+2)\le Q_{r,j}(k)$ gives
+\[
+ Q_{r+1,j}(k-45)>M_{r,j}.
+\]
+By Proposition~\ref{shiftthm} the same holds at $k+113$.
+There are 80 columns from one to the other, including both,
+and the shape theorem gives strict comparison throughout.
+
+For $3\le r\le1424$, the file \fl{peaks.bin} proposes two
+integers per pair $(r,j)$, a length $n$ and a starting column $l$.
+For $k=(2n-2-r)/3$ the verifier \fl{rank\_verify.py} checks
+admissibility and
+\[
+ \max_{t=k\pm2}Q_{r,j}(t)<Q_{r,j}(k)<
+ \min_{t\in\{l,l+158\}}Q_{r+1,j}(t).
+\]
+It reconstructs the rows from binary words. In states $0,01,1$
+(the longest suffix matching a proper prefix of $10$ or $011$,
+with the empty suffix allowed), denote the weight polynomials by
+$A,B,C$ respectively. Equivalently the states describe words ending
+in $0$, in $01$, or in $1$ but not $01$. Starting at $(1,0,1)$
+in length one, suffix extension gives
+\[
+ (A,B,C)\longmapsto(A+z(B+C),A,C+zB),
+ \qquad \sum_k b_{n,k}z^k=B+C.
+\]
+All comparisons use integer cross products. This proves the bound
+on the remaining rays without assuming any accuracy of the proposed
+locations.
+
+Finally $M_{13,1}=q_{13}(39)$, and the even columns from 14
+through 172 on slack 14 strictly exceed this value. Columns 12
+and 174 are strictly below it. These checks are also included in
+\fl{rank\_verify.py}. Hence $T_{14,1}=80$ and $a=4$ gives
+sharpness for the comparison over all lengths.
+\end{proof}
+
+\section{A count with a varying displacement}\label{shift}
+Write $e(t)=\exp(2\pi\ii t)$. The next estimate is used to control
+spacings that leave every compact set after division by $L$.
+It allows a displacement depending on the abscissa and an
+arbitrarily short interval of abscissae.
+
+\begin{lemma}\label{moving}
+Let $P,B$ be real analytic on a neighborhood of a compact interval
+$I_0$, with $P''<0$ there. For $R\ge2$, any subinterval $I\subset I_0$
+and $0\le d\le1/2$,
+\begin{align}
+ &\#\{(r,j)\in\Z^2:R\le r<2R,\ j/r\in I,\
+       \dist{rP(j/r)+B(j/r)}\le d\}\notag\\
+ &\hspace{20mm}\ll_\epsilon dR^2|I|+
+ R^{3/2+\epsilon}\sqrt{d+1/R}.
+ \label{movingbound}
+\end{align}
+The constant may depend on $P,B,I_0$.
+\end{lemma}
+
+\begin{proof}
+Enlarge $I_0$ slightly, preserving strict curvature. It suffices to
+treat large $R$. Write $P_r=P+B/r$ and
+\[
+ S_{h,r}=\sum_{j/r\in I} e(hrP_r(j/r)),\qquad
+ S_h=\sum_{R\le r<2R} S_{h,r}.
+\]
+We first prove the frequency estimate
+\begin{equation}\label{dyadic}
+ \sum_{H\le h<2H,\ h\le R}|S_h|
+ \ll_\epsilon R^{3/2+\epsilon}\sqrt H
+ \qquad(1\le H\le R).
+\end{equation}
+Define the dual function
+$F(t)=P(x_t)-tx_t$, $P'(x_t)=t$, and $F_r,x_{t,r}$ in the same
+way with $P_r$. Thus $F''(t)=-1/P''(x_t)>0$. Uniformly for
+$1\le h\le R$ we use the transformation
+\begin{align}
+ S_{h,r}={}&e(-1/8)\sqrt{r/h}
+ \sum_{k/h\in P'(I)}
+ \frac{e(hrF_r(k/h))}{\sqrt{|P_r''(x_{k/h,r})|}}
+ +O\big(\log(2h)+\sqrt{r/h}\big).
+ \label{poisson}
+\end{align}
+
+Here are details of the endpoint errors in \eqref{poisson}.
+Changing endpoint weights to halves costs $O(1)$. Periodizing
+the compactly supported summand and taking symmetric Fourier sums
+gives the sum over $k\in\Z$ of
+$r\int_I e(hr(P_r(x)-kx/h))\,dx$. For $|k|>Ch$ with $C$
+sufficiently large, integration by parts gives endpoint terms with
+denominator $2\pi\ii(hP_r'-k)$ and total remainder
+$O(\sum h/k^2)=O(1)$. Replacing the denominator factor
+$hP_r'-k$ by $-k$ costs the same. The opposite signs of $k$
+pair into a bounded sine sum $\sum\sin(2\pi k r b)/k$ at each
+endpoint $b$. This bound is uniform by splitting at
+$1/\dist{rb}$ and using partial summation.
+
+For $|k|\le Ch$ within one of either endpoint of $hP_r'(I)$,
+the integral including its factor $r$ is $O(\sqrt{r/h})$ by the
+second derivative bound. Outside $hP_r'(I)$ and away from these
+endpoints, the first derivative bound sums to $O(\log(2h))$.
+Inside the range put $t=k/h$ and change variables to
+\[
+ z=\operatorname{sgn}(x-x_{t,r})
+ \sqrt{2(F_r(t)-P_r(x)+tx)}.
+\]
+The Jacobian has the form $|P_r''(x_{t,r})|^{-1/2}+z a(z)$ with
+$a,a'$ uniformly bounded by Taylor's formula and strict curvature.
+The second term contributes $O(1/h)$ by integration by parts.
+Extending the constant term to the full Fresnel integral gives
+the displayed main term. The discarded tails are bounded by
+a constant times $1/|hP_r'(b)-k|$ at each endpoint, again summing
+to $O(\log(2h))$ away from the nearest indices. Finally changing
+$P_r'(I)$ to $P'(I)$ adds or removes $O(1)$ indices since $h\le R$.
+The extended interval ensures all stationary points used are defined.
+This proves \eqref{poisson} also for short $I$.
+
+For fixed $t$, analyticity in $1/r$ gives
+\[
+ rF_r(t)=rF(t)+B(x_t)+O(1/r),
+\]
+with derivative of the remainder $O(1/r^2)$ uniformly.
+After extracting $\sqrt{R/h}$ and $e(hrF(t))$, the remaining
+multiplier in \eqref{poisson} is bounded with total variation
+$O(1+h/R)$ in $r$. Summation by parts therefore bounds each
+stationary term summed over $r$ by
+\[
+ O\left(\sqrt{R/h}\min(R,\dist{hF(k/h)}^{-1})\right)
+\]
+with the minimum interpreted as $R$ at integers.
+
+We use the homogeneous rational point bound of Vaughan and Velani
+\cite[Theorem 3]{VV}. Applied to $F$ on the fixed interval $P'(I_0)$,
+it gives
+\[
+ \#\{H\le h<2H,\ k/h\in P'(I_0),\
+ \dist{hF(k/h)}\le\eta\}
+ \ll_\epsilon \eta H^2+H^{1+\epsilon}.
+\]
+This counts all numerators and denominators, without a coprimality
+condition. To see this form, increase the width to at least $1/H$,
+choose the H\"older exponent of $F''$ sufficiently close to one,
+and enlarge slightly for closed boundaries. Widths bounded below
+by a constant are trivial. Splitting the inverse distances
+dyadically starting at $1/R$ gives a bound
+$O_\epsilon(H^2\log(2R)+RH^{1+\epsilon})$ for the sum of the minima.
+Multiplication by $\sqrt{R/H}$ and addition of the errors
+$O(RH\log(2H)+R^{3/2}\sqrt H)$ prove \eqref{dyadic}.
+
+Finally majorize the indicator of the arc by a constant times the
+convolution of the arc of radius $d+1/R$ with the Fej\'er kernel
+of order $\lfloor R\rfloor$, using the whole circle if necessary.
+This works since the kernel has a fixed positive mass within
+$1/R$ of zero. Put $D=d+1/R$. The constant term costs
+$O(D(R^2|I|+R))$, and the remaining coefficients are
+$O(\min(D,1/h))$. The dyadic sum of
+$\sqrt H\min(D,1/H)$ is $O(\sqrt D)$. This proves
+\eqref{movingbound}.
+\end{proof}
+
+\section{Uniform estimates for the tails}\label{tails}
+In bounds on $[R,2R)$ put $L_0=R^\sigma$, so $L\asymp L_0$.
+Let $N_J(r)$ count the spacings in $[J,2J)$ passing the gap
+test. All estimates permit a fixed progression for $r$ since we
+can ignore that condition in nonnegative upper bounds.
+By \eqref{gapformula}, a necessary condition is
+\begin{equation}\label{arc}
+ \dist{\theta_{r,j}}\le d_J,\qquad
+ d_J=c_y\big((L_0/J)^2+R^{-1}\big).
+\end{equation}
+Throughout this section constants may depend on $\sigma,y$ and
+the progression. If $d_J\ge1/2$ use the trivial arc bound.
+
+\subsection{Average estimates}
+Applying Lemma~\ref{moving} with
+$I=[J/(2R),2J/R]\cap[0,1/3]$ yields
+\begin{equation}\label{avcurved}
+ \ev N_J\ll_\epsilon L_0^2/J+
+ R^\epsilon\left(\sqrt R\,L_0/J+1\right).
+\end{equation}
+For smaller $J$ we use
+\begin{equation}\label{avsmall}
+ \ev N_J\ll_\epsilon L_0^2/J+R^{-1+\epsilon}J^2 .
+\end{equation}
+Indeed for fixed $j$ the derivative of $\theta_{r,j}-\alpha r$
+in $r$ is $O((J/R)^2)$, by evenness of $P,B$ at zero. Divide
+the allowed $r$ into $O(J)$ blocks of at most $R/J$ consecutive
+integers. Within a block we can replace the phase by a translate
+of $\alpha r$ with $O(J/R)$ extra width.
+
+For this rotation, the count in an arc over $n$ consecutive integers
+differs from $n$ times its length by $O_\epsilon(n^\epsilon)$,
+uniformly in the translate. In fact Roth's theorem \cite{Roth}
+gives $q_{i+1}\ll_\eta q_i^{1+\eta}$ for the convergent denominators
+of $\alpha$. A block of length $q_i$ differs from a translated
+uniform grid by at most $1/q_i$ at each point after reordering.
+Greedy decomposition into blocks uses $O_\eta(n^\eta)$ at each
+of $O(\log(2n))$ levels. Taking $\eta<\epsilon$ proves the bound.
+It applies equally to any fixed positive multiple of $\alpha$.
+Summing the block estimates over $j$ proves \eqref{avsmall}.
+
+Take $0<\kappa<\sigma/2$ and $\epsilon$ smaller than both
+$\kappa$ and $\sigma-2\kappa$. Use \eqref{avsmall} through
+$J=R^{1/2+\kappa}$ and \eqref{avcurved} above this point. Summing
+over dyadic intervals beginning at $A L_0$ gives
+\begin{equation}\label{meanbound}
+ \limsup_{R\to\infty}\ev\left[\frac1L
+ \#\{j>A L:\ j\text{ passes the test}\}\right]\ll A^{-1}.
+\end{equation}
+Indeed the normalized errors sum to
+$O(R^{2\kappa+\epsilon-\sigma}+R^{\epsilon-\kappa}
+  +R^{\epsilon-\sigma}\log R)$.
+
+\subsection{Individual estimates}
+For later use, uniformly in $r$ and $J\ge c\sqrt R$ for fixed $c>0$,
+\begin{align}
+ N_J(r)&\ll L_0^2/J+
+   \min(1+J^2/R,\ \sqrt R+J R^{-1/3}) .\label{indiv}
+\end{align}
+For the first bound note that the derivative of the phase in $j$
+is negative and has absolute value comparable to $J/R$ on the
+interval, by $P'(0)=B'(0)=0$ and $P''<0$. There are
+$O(1+J^2/R)$ integer levels to consider, each contributing
+$O(1+d_J R/J)$ integers. Since $R/J\ll_c J$, this gives the first bound.
+
+For the second bound use the second derivative estimate for the
+phase multiplied by $h$, whose second derivative has absolute
+value comparable to $h/R$. On any subinterval of length at
+most $J$,
+\begin{equation}\label{vd}
+ \left|\sum_j e(h\theta_{r,j})\right|
+ \ll J\sqrt{h/R}+\sqrt{R/h}\qquad(1\le h\le R^{1/3}).
+\end{equation}
+For example, split where the first derivative is within
+$\tfrac14\sqrt{h/R}$ of the integers. The number of crossed levels
+including endpoints is $O(1+Jh/R)$. Each exceptional portion
+has $O(\sqrt{R/h})$ points, and each intervening exponential sum
+has this same bound by summation by parts with the monotone phase
+increments. The Fej\'er majorant used above with order
+$\lfloor R^{1/3}\rfloor$ has nonconstant coefficients $O(1/h)$.
+Inserting \eqref{vd} proves the other bound.
+
+\subsection{Square means}
+For $\sigma\ge1/2$ consider $J\ge A L_0$, $A\ge1$.
+Combine the square root of the product of \eqref{indiv} and
+\eqref{avcurved} with the triangle inequality in $L^2$.
+For clarity, write
+\[
+ V_J=\min(1+J^2/R,\sqrt R+J R^{-1/3}).
+\]
+Uniformly for $c\sqrt R\le J\le R$,
+\[
+ \frac{V_J}J\ll_c R^{-1/4},\qquad
+ V_J\ll R^{2/3},
+\]
+by splitting at $R^{3/4}$. Hence
+\begin{align}
+ \frac{\ev N_J^2}{L_0^2}\ll_\epsilon
+ \frac{L_0^2}{J^2}
+ + R^\epsilon\left(\frac{\sqrt R L_0}{J^2}+\frac1J\right)
+ +\frac{V_J}{J}
+ + R^\epsilon\left(\frac{R^{1/4}}{L_0}+
+                    \frac{R^{2/3}}{L_0^2}\right).
+ \label{square}
+\end{align}
+For $\sigma>1/2$ all but the first term are $O(R^{-\delta})$
+for some $\delta>0$ with sufficiently small $\epsilon$.
+For $\sigma=1/2$ and $J\ge R^{1/2+1/10}$ the same holds.
+For $A\sqrt R\le J<R^{1/2+1/10}$ use the first pointwise bound
+in \eqref{indiv} directly, giving $N_J/L_0\ll L_0/J+R^{-3/10}$.
+Consequently the tail in \eqref{meanbound} has $L^2$ norm
+with limit superior $O(1/A)$. If $\sigma>2/3$, the individual
+estimate itself gives the same conclusion in supremum norm.
+
+For $1/3<\sigma<1/2$ and $J\ge c\sqrt R$, all terms on the right
+of \eqref{square} are now $O(R^{-\delta})$, choosing $\epsilon$
+also below $1/2-\sigma$. Summation gives
+\begin{equation}\label{far}
+ \left\|\frac1L\#\{j\ge c\sqrt r:\ j\text{ passes the test}\}\right\|_{L^2}
+ =O(R^{-\delta'})
+\end{equation}
+for some $\delta'>0$. This use of the pointwise $R^{2/3}$ error
+is the source of the restriction $\sigma>1/3$ in \eqref{logvar}.
+
+\section{Passage to the limiting laws}
+\subsection{Compact intervals}
+First retain $j\le A L$. Put $z=j/L$. By Lemma~\ref{gap} the
+condition on this compact interval is
+\begin{equation}\label{compact}
+ z^2\dist{\theta_{r,j}}\le y+o(1),
+\end{equation}
+in the sense of upper and lower bounds with errors tending to
+zero uniformly. When $\sigma>1/2$, the pairs
+$(z,\theta_{r,j}\bmod 1)$ have limiting measure $dz\,du$ on
+$[0,A]\times\tor$ with normalization $1/L$. Indeed for each
+fixed nonzero frequency \eqref{vd} is $o(L)$ on every subinterval.
+Trigonometric approximation in the second variable proves the
+claim. The boundary in \eqref{compact} has measure zero.
+
+For $\sigma\le1/2$, \eqref{constants} gives on this interval
+\[
+ \theta_{r,j}\equiv U_r-\gamma z^2\ind_{\{\sigma=1/2\}}
+ +o(1)\pmod1.
+\]
+The Riemann sums converge to the corresponding integrals on
+$[0,A]$ evaluated at $U_r$, with error tending to zero uniformly
+in the starting phase. To see this, take any convergent subsequence
+of phases. At its limit, equality in \eqref{compact} occurs at
+only finitely many points by splitting the distance into its
+polynomial branches. Outside arbitrarily small neighborhoods
+of those points the indicators agree eventually. This also proves
+continuity of the truncated integrals. The phases $U_r$ are
+uniformly distributed on every fixed progression by irrationality.
+
+Thus all truncated laws hold jointly, with convergence of their
+means. For each law the mean on $[0,A]$ is the integral of
+$\min(1,2y/z^2)$ there. Its integral on the positive half-line
+is $2\sqrt{2y}$. The first moment bound \eqref{meanbound} now
+proves joint convergence in distribution and convergence of the
+means, by truncation and Markov's inequality. The pointwise
+conclusion for $\sigma>2/3$ follows by the supremum bound.
+For $\sigma\ge1/2$ the square mean bounds give
+Theorem~\ref{moments} in this range, once we verify uniform
+convergence of the critical integrals. For $\sigma<1/2$,
+truncation of the square of the limiting variable from above
+already implies divergence of the second moments.
+
+\subsection{The critical profile}
+Put $a_0=\gamma y$, $b=2a_0$ and change variables to $t=\gamma z^2$.
+For $t\le b$ the condition is automatic. For $t>b$ the permitted
+phases form the projection modulo one of
+\[
+ [l(t),u(t)]=[t-a_0/t,t+a_0/t].
+\]
+The weight is $w(t)\,dt=dt/(2\sqrt{\gamma t})$.
+A fixed phase contributes $O_y(n^{-3/2})$ on $n<t<n+1$
+for large integers $n$, since $t$ must be within $a_0/n$
+of a translate of the phase. This proves uniform convergence
+and continuity.
+
+The distributional derivative on the circle of the variable
+part is the difference of the pushforwards of $w(t)\,dt$
+under $l$ and $u$, paired at infinity. To justify this description,
+integrate against a smooth periodic test function. The difference
+of its two endpoint values is $O(1/t)$, so the paired integral
+converges. At large image coordinate $s$ both inverse branches
+are $s+O(1/s)$ with derivative $1+O(1/s^2)$. The difference of
+their weighted densities is $O(s^{-5/2})$, uniformly on successive
+unit intervals, and hence gives a continuous tail after periodizing.
+This pairing agrees with a common cutoff in $t$ since the mismatch
+in image length is $O(1/t)$.
+
+If $a_0<1/4$, $u$ has a nondegenerate minimum at $\sqrt{a_0}>b$.
+The upper pushforward therefore has a one-sided inverse square-root
+singularity, whereas $l$ is strictly increasing with nonzero derivative.
+At $a_0=1/4$ the minimum is at $b$ and one branch remains.
+For $a_0>1/4$ both maps are increasing with positive derivatives.
+Their starting points differ by one, so at their common starting
+phase the derivative of $H_y$ has a jump
+$w(b)(1/l'(b)-1/u'(b))\ne0$. These are the only finite endpoints
+of the two images. In all cases $H_y$ is nonconstant.
+
+\section{The logarithmic variance}
+Assume $0<\sigma<1/2$ and put
+$\tau=L/\sqrt r$, $d=\dist{U_r}$. Let $W_r$ be the normalized count
+restricted to $j<c\sqrt r$ for a fixed sufficiently small $c>0$.
+For $t=j^2/r\le c^2$ the phase has the form
+\[
+ \theta_{r,j}=\alpha r+B_0-f_r(t),\qquad
+ f_r(t)=\gamma t+O((t+t^2)/r),\qquad
+ f_r'(t)=\gamma+O(1/r).
+\]
+These follow from the analytic even expansions. Take $c$ small
+enough that $0\le f_r(t)<1/8$. Since $C(j/r)=\cst+O(t/r)$,
+the condition is bounded above and below by
+\begin{equation}\label{testt}
+ t\dist{U_r-f_r(t)}\le y\tau^2+O_y(t/r).
+\end{equation}
+Here and below an error in an inequality permits both signs.
+
+We claim that for a sufficiently large fixed $K$,
+\begin{equation}\label{central}
+ W_r=
+ \begin{cases}
+ O_K(\tau^{-1/2}),& d\le K\tau,\\
+ \sqrt{y/d}+O_y(\tau d^{-3/2}+1/L),&d>K\tau .
+ \end{cases}
+\end{equation}
+In the first case, if $t$ is larger than a sufficiently large
+multiple of $\tau$, the distance in \eqref{testt} is at least
+a fixed multiple of $t$, which excludes that $t$.
+There are $O_K(\sqrt{r\tau})$ remaining indices.
+
+In the second case fix a small constant $\lambda>0$ with
+$f_r(t)\le d/2$ for $t\le\lambda d$.
+In this part of the range the distance is $d+O(t)$ and at least
+$d/2$, so necessarily $t=O(\tau^2/d)$. Conversely the threshold
+for $t$ is squeezed between
+\[
+ \frac{y\tau^2}{d}
+ \left(1\pm C_y\left(\tau^2/d^2+1/(rd)\right)\right).
+\]
+For large $K$ both comparison endpoints lie in the part considered
+for large $r$. Counting $j$ up to the corresponding square roots
+gives the main term of \eqref{central} with error
+$O_y(\tau^2d^{-5/2}+1/L)$, using $1/r\le\tau^2$.
+For $t>\lambda d$ the distance must be $O_y(\tau^2/d)$.
+By monotonicity and the lower bound on $f_r'$ this confines
+$t$ to a bounded number of intervals of that total length.
+Returning to $j=\sqrt{rt}$ adds at most
+$O_y(1+\sqrt r\,\tau^2/d^{3/2})$ indices, proving \eqref{central}.
+
+\subsection{A scale for rare events}
+
+From now on take $U_r$ in $[-1/2,1/2)$.
+If $U_r=\tau u$ with $|u|\le K$ for a fixed $K$, put
+$x=j/\sqrt{r\tau}$. The first case of \eqref{central} and its
+proof allow us to restrict to a fixed bounded interval in $x$.
+In \eqref{testt} substitute $t=\tau x^2$ and divide by $\tau^2$.
+The test becomes $x^2|u-\gamma x^2|\le y+o(1)$ uniformly. Thus
+\begin{equation}\label{rarelimit}
+ \sqrt{\tau}W_r=F_y(u)+o_K(1),\qquad
+ F_y(u)=\int_0^\infty\ind_{\{x^2|u-\gamma x^2|\le y\}}\,dx .
+\end{equation}
+Indeed the mesh is $1/\sqrt{r\tau}$ and the number of intervals
+is bounded. The lengths for the two comparison thresholds converge
+uniformly by continuity on compact sets. Solving the quadratic
+inequalities in $x^2$ gives \eqref{finlimit}. In particular $f$
+is increasing through $v=2$ and strictly decreasing thereafter,
+as follows by differentiation. Also
+$F_y(u)=\sqrt{y/|u|}+O_y(|u|^{-3/2})$ as $|u|\to\infty$.
+
+\begin{figure}[ht]
+\centering
+\input{rare-curve}
+\caption{The function $f$ in \eqref{finlimit}. An interval of
+excluded spacings opens at $v=2$, giving the one-sided cusp.}
+\label{rarepic}
+\end{figure}
+
+Write $\tau_0=R^{\sigma-1/2}$ and $T(s)=s^{\sigma-1/2}$.
+For every bounded Riemann integrable $\Phi$ supported on
+$[1,2]\times[-K,K]$ we have
+\begin{equation}\label{jointrot}
+ \frac1{\tau_0}\ev\Phi(r/R,U_r/\tau_0)
+ \longrightarrow\int_1^2\int_{-K}^K\Phi(s,u)\,du\,ds .
+\end{equation}
+For rectangles this follows from the rotation estimate of
+Section~\ref{tails}, since $R^{-1+\epsilon}=o(\tau_0)$ for
+small $\epsilon$. Approximation by step functions gives the claim.
+As $\tau=\tau_0 T(r/R)$, equations \eqref{rarelimit} and
+\eqref{jointrot} give part 2 of Theorem~\ref{rare} with $W_r$
+in place of $M$. The factor $1/T(s)$ cancels the change of
+variable $u\mapsto u/T(s)$. The level sets have measure zero,
+and \eqref{central} confines the event to $|U_r|\le K\tau_0$
+for a sufficiently large $K$ depending on $z$.
+
+For part 1 with $W_r$ in place of $M$, fix a small $\lambda>0$
+and restrict to $d\ge\lambda/H^2$. On this set \eqref{central}
+differs from $\sqrt{y/d}$ by $o(H)$ uniformly, since
+$\tau_0 H^2=o(1)$. The rotation estimate gives
+$\prob(d\le a/H^2)\sim 2a/H^2$ for every fixed $a>0$.
+Letting $\lambda\downarrow0$ proves the assertion.
+
+For both parts we justify neglect of $j\ge c\sqrt r$. Use the
+letter $H$ also for $\tau_0^{-1/2}$ in part 2. Then in both cases
+$H\le R^{\sigma-\epsilon}$ for some $\epsilon>0$. Choose
+$0<\delta<\epsilon/8$ and put
+\[
+ J_*=R^{1/2-\delta}\sqrt{L_0 H}.
+\]
+From $c\sqrt R$ up to $J_*$ the dyadic sum of \eqref{indiv},
+divided by $L_0$, is
+$O(\tau_0+(\log R)/L_0+R^{-2\delta}H)=o(H)$.
+Beyond $J_*$ the normalized expected count times $H$ is
+\[
+ \ll_\delta R^\delta
+ \left(\frac{H\sqrt R}{J_*}+\frac{H\log R}{L_0}\right)=o(1)
+\]
+by \eqref{avcurved}. Markov's inequality gives probability
+$o(H^{-2})$ of a contribution larger than any fixed positive
+multiple of $H$. Squeezing the thresholds and using continuity
+in $z>0$ proves parts 1 and 2.
+
+\subsection{The constant in the variance}
+
+Assume $1/3<\sigma<1/2$. On $d>K\tau_0$, by \eqref{central}
+the error in replacing $W_r^2$ by $y/d$ is
+$O_y(\tau_0/d^2+1/(L_0\sqrt d)+1/L_0^2)$ for large fixed $K$.
+The rotation bound and partial summation give mean error
+$O_y(1/K)+o_K(1)$ and mean main term
+$2y\log(1/(2K\tau_0))+o_K(1)$ on this set. In the remaining
+region \eqref{jointrot} gives the limit of the contribution to
+$\ev W_r^2$ as
+\[
+ \int_1^2\int_{-K/T(s)}^{K/T(s)} F_y(u)^2\,du\,ds .
+\]
+We need the finite part
+\begin{equation}\label{finitepart}
+ \lim_{A\to\infty}\left(\int_{-A}^A f(v)^2\,dv-2\log A\right)
+ =3+\frac\pi2 .
+\end{equation}
+
+To evaluate it, pair $v$ and $-v$ in the integral. The terms other
+than the cross product give
+\[
+ \int_0^A\left(\sqrt{v^2+4}+(v-2)_+\right)\,dv
+ =A^2-2A+3+2\log A+o(1).
+\]
+In the cross product substitute $w=(v+\sqrt{v^2+4})/2$,
+$D(w)=\sqrt{w^2-2w-1}$ and $b=(A+\sqrt{A^2+4})/2$.
+We must subtract twice
+\begin{align*}
+ \int_{1+\sqrt2}^{b}(1+w^{-2})D(w)\,dw
+ &=\left(\frac{b-1}{2}-\frac1b\right)D(b)
+    -\int_{1+\sqrt2}^b\frac{dw}{wD(w)}\\
+ &= A^2/2-A-\pi/4+o(1).
+\end{align*}
+The first equality follows by differentiation. The last integral
+tends to $\pi/4$ by $w\mapsto1/w$. This proves \eqref{finitepart}.
+
+By scaling, the finite part for $F_y^2$ after subtracting
+$2y\log A$ is $y(3+\pi/2-\log(\gamma y))$. Combining the two
+regions and letting $K\to\infty$ gives
+\[
+ \ev W_r^2=2y\log(1/\tau_0)+y(3+\pi/2-\log(4\gamma y))
+ -2y\int_1^2\log T(s)\,ds+o(1).
+\]
+Equation~\eqref{far} and Cauchy--Schwarz show that replacing $W_r$
+by $M$ changes the second moment by $o(1)$. The squared mean
+tends to $8y$ and $\int_1^2\log s\,ds=2\log2-1$.
+This proves \eqref{constant} and hence \eqref{logvar}.
+
+\subsection{Higher moments}
+
+For $p>2$, \eqref{jointrot} and \eqref{rarelimit} give the
+moment assertion with $W_r$ in place of $M$, first on
+$d\le K\tau_0$ and then as $K\to\infty$.
+Indeed \eqref{central} and the rotation estimate bound the
+remaining weighted moment by $O_p(K^{1-p/2})+o_K(1)$,
+with constants also allowed to depend on $y$.
+
+Use $V_J$ from Section~\ref{tails}. For $J\ge c\sqrt R$,
+\eqref{indiv} and \eqref{avcurved} imply
+\[
+ \ev\left[\tau^{p/2-1}(N_J/L)^p\right]\ll_\epsilon
+ \tau_0^{p/2-1}(L_0/J)^p+
+ R^\epsilon\left(\frac{\sqrt{\tau_0} V_J}{L_0}\right)^{p-1}
+ \frac1{\sqrt{\tau_0}}
+ \left(\frac{\sqrt R}{J}+\frac1{L_0}\right).
+\]
+For the second term it suffices to consider counts exceeding a
+sufficiently large constant times $L_0^2/J$. Put $J=R^a$.
+Up to constant factors, $V_J$ is at most $R^{v(a)}$, with
+$v(a)=\min(2a-1,\max(1/2,a-1/3))$ for $1/2\le a\le1$.
+A fixed lower factor $c$ has no effect on these bounds.
+Ignoring $\epsilon$, the exponent in the second term is bounded by
+\[
+ (p-1)(v(a)-1/4-\sigma/2)
+  +\max(3/4-\sigma/2-a,\,1/4-3\sigma/2).
+\]
+It is increasing up to $a=3/4$, nonincreasing until $a=5/6$,
+and increasing afterwards. At $3/4$ and $1$ it equals, respectively,
+\[
+ (p-1)(1/4-\sigma/2)-\sigma/2,\qquad
+ (p-1)(5/12-\sigma/2)+1/4-3\sigma/2 .
+\]
+Both are negative under the stated restriction on $p$.
+For the first, it suffices that $p-1<2\sigma/(1-2\sigma)$,
+which follows from that restriction. Choosing $\epsilon$ small
+and summing the $L^p$ norms over $O(\log R)$ intervals completes
+the proof of Theorem~\ref{rare}.
+
+\assist
+
+\begin{thebibliography}{9}\small
+\bibitem{ERZ}
+S.~Elizalde, J.~Rivera Jr. and Y.~Zhuang,
+\href{https://doi.org/10.1007/s00026-026-00805-1}{Counting pattern-avoiding permutations by big descents},
+\emph{Annals of Combinatorics} \textbf{30} (2026), 1121--1158.
+\bibitem{Oct}
+xzwwwwww,
+\href{https://github.com/xzwwwwww/math/commit/7b1263d66bcf89bcf901f04e88db6afdd5a25b39}{Log-concavity of local pattern counts in binary strings}
+(in Chinese), manuscript, 14 October 2026.
+\bibitem{Schubr}
+S.~Schubr,
+\href{https://doi.org/10.5281/zenodo.25337192}{Strict log-concavity of big descents on permutations avoiding 123 and 132},
+version 2, 2026.
+\bibitem{Spaced}
+\href{https://github.com/8BitsOneByte/spaced-big-descent-ratios}{Weighted concavity and the location of spaced big-descent ratios},
+preprint and supplementary material, 2026.
+\bibitem{Roth}
+K.~F. Roth,
+\href{https://doi.org/10.1112/S0025579300000644}{Rational approximations to algebraic numbers},
+\emph{Mathematika} \textbf{2} (1955), 1--20.
+\bibitem{VV}
+R.~C. Vaughan and S.~Velani,
+\href{https://arxiv.org/abs/math/0602225}{Diophantine approximation on planar curves: the convergence theory},
+arXiv:math/0602225, 2006.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Certificate for the two displacements}\label{cert}
+The two estimates in Lemma~\ref{displacement} use the same
+unshifted saddle approximation. Only its endpoints represent
+integer counts. All differentiation is applied to a finite
+rational expression at real arguments.
+
+\subsection{Polynomial strips}
+Write $B(v,l)=b_{(v+3l+2)/2,l}$. Besides the formula in
+Appendix~\ref{normal}, we use the column formula
+\[
+ b_{n,l}=\sum_{i=\lceil(l+2)/2\rceil}^{l+2}
+ \binom{i}{l+2-i}\binom{n-i}{l}
+\]
+from \cite{Spaced} in the range $n\ge l+2$.
+The polynomials $v!B(v,l+2X)$ and $l!b_{n+X,l}$ have integer
+coefficients by these formulas. The factorial multiplier for
+$q_r(k)$ when using the first type of polynomial is
+$L_r=(r!)^2/((r-3)!(r+3)!)$. For the second type it is $k/(k+1)$.
+
+For \eqref{right} the program \fl{strips.py} uses the following
+two ranges. For $3\le r\le1802$ take $k=2-(r\bmod 2)+2X$.
+For $1\le k\le1802$ take $n=\lceil(3k+1804)/2\rceil+X$.
+The displaced length is $n+170$. If $a/b,d/e$ denote the original
+and displaced quotients formed from the scaled polynomials, before
+the factorial multipliers, check respectively
+\[
+ (r+1)^2 db-(r+4)(r-2)ae,\qquad
+ (k+1)(k+113)db-k(k+114)ae.
+\]
+All coefficients are strictly positive, numbering $4r+3$ and
+$4k+227$ respectively.
+
+For \eqref{left} with $3\le r\le1802$ set $k=1900+(r\bmod 2)+2X$.
+Use the slack polynomials with factorial multiplier removed.
+Write $a/b,d/e,g/h$ for the quotients at $(r,k)$,
+$(r+1,k-45)$ and $(r,k+2)$ in that order. The program
+\fl{left\_strips.py} checks strict positivity of all $6r+3$
+coefficients in
+\[
+ (r+1)^2(24bg-23ah)d-(r+4)(r-2)aeg .
+\]
+Indeed with the two actual ratios in \eqref{left} denoted by
+$x,y$, the test is $24-1/x-23/y>0$. Apply $\log t\ge1-1/t$.
+This argument requires positive denominators only at the integer
+arguments under consideration. The file \fl{tailpoly.py} evaluates
+the two sums by binary splitting. All three tests use exact
+integer polynomial arithmetic. As an additional check,
+\fl{audit.py} verifies the index ranges and evaluates all 5402
+inequalities at $X=0,1,8$ from binary word recurrences. For
+41 strips it also recomputes the entire coefficient lists and
+checks the factorial factors against those evaluations.
+
+\subsection{A common approximation}
+It remains to treat $r,k\ge1803$. For $m=r/k=uM/s$, set
+\[
+ M=s+8u,\quad L_0=s^2+16u,\quad L=(1-u^2)L_0,\quad
+ Z=s+uM,\quad \eta=uL/Z^2,\quad N=k\eta.
+\]
+Write $y=1/N$, $E=Z^2L_0^2$, $T=uL L_0^2$ and $z=y/E=1/(kT)$.
+By the Gaussian estimates in \cite[appendix on effective
+comparison]{Spaced}, $\eta<1.05$, $N>.556\min(r,k)>1000$ and
+\[
+ q_r(k)=X_{-1}X_1/X_0^2,\quad
+ X_j=\sum_{i=0}^{18}p_{j,i}(u)z^i+\epsilon_j,\qquad
+ |\epsilon_j|\le2\cdot10^{38}y^{19}.
+\]
+Here only the unshifted amplitudes ($l=0$ there) are used.
+For reproducibility the polynomials in \fl{shift\_series.py}
+can be computed as follows. Set $\dd=u(1-u^2)\partial_u$,
+$V_0=uL/s^2$ and
+\[
+ H(h)=\sum_{i=0}^{36}
+ \frac{2\dd^i V_0}{(i+2)!\,V_0}(sL_0 h)^i .
+\]
+Starting at $a_0=1$, take
+\[
+ a_{i+1}=\frac{s\dd a_i-i(\dd s)a_i+
+       [(1+j)uM+(2u-u^2+3j)s]a_i}{i+1}.
+\]
+Then
+\[
+ p_{j,i}=(-1)^i(2i-1)!![h^{2i}]
+ \left(\sum_{\nu=0}^{36}a_\nu (L_0 h)^\nu\right)H(h)^{-i-1/2}.
+\]
+In particular $p_{j,0}=1$.
+
+Let $R$ and $F$ be the series through degree 13 in $z$ of the
+quotient and its logarithm, respectively, formed from the three
+truncated integrals. The coefficient norm
+$\sum_{i=0}^{18}|p_{j,i}|(.02/E)^i$ is less than 2 as verified
+below. At $y=.01$ the nonconstant norm is less than $1/2$.
+Consequently the quotient has norm at most 9 there and the
+logarithm has norm less than 4, by geometric and logarithmic
+series. For $y\le.001$ the truncation costs at most $9(100y)^{14}$.
+At that radius the three inputs are within $.051$ of one,
+including the remainders, so propagation of the integral errors
+costs at most $20\max|\epsilon_j|$ by differentiation.
+In particular
+\begin{equation}\label{prec}
+ \max\{|q_r(k)-R|,\ |\log q_r(k)-F|\}<10^{-6} y^2 .
+\end{equation}
+
+\subsection{Differentiation and rational bounds}
+For the direction $(a,b)$ in $(r,k)$, put
+\[
+ G=u(1-u^2)L_0^2s(as-buM),\qquad J=bT+GT'/T.
+\]
+Since $dm/du=L_0/s^2$, the derivatives of $u,z$ are $zG,-z^2J$.
+Thus the derivative $D_{a,b}$ acts on $p(u)z^i$ by
+$(Gp'-iJp)z^{i+1}$. The following inequalities suffice:
+\begin{align}
+ D_{1,113}R&>y^2/20 &&(0<u<1/\sqrt5),\label{dir1}\\
+ D_{1,1}F&>1.4y^2,\qquad
+ D_{0,1}^2F>-.57 y^3 &&(0<u\le.30).\label{dir2}
+\end{align}
+Here $y\le.001$. For a polynomial $P$ on $[a,b]$, expanding
+$P(a+t)=\sum_j P_j t^j$ gives $P_0\pm\sum_{j>0}|P_j|(b-a)^j$.
+Use this rule on the polynomial numerator and $E$ separately.
+After division by the displayed power $y^\nu$, bound the first
+coefficient from below and subtract absolute enclosures of each
+higher coefficient of $z^i$ divided by $E^i$, times $.001^{i-\nu}$.
+All earlier coefficients vanish. Starting with $[0,56/125]$ for
+\eqref{dir1} and the norm tests, or $[0,.30]$ for \eqref{dir2},
+bisect until the bounds hold. The programs \fl{direction.py}
+and \fl{sector.py} use 39 and 35 final intervals, respectively.
+On the whole range $0<u<1/\sqrt5$ one also has
+\[
+ \eta/m<9,\qquad
+ -1<r\partial_r\log N=
+ \frac{sM((L+uL')Z-2uLZ')}{L_0 LZ}<2.
+\]
+After clearing denominators the same polynomial test verifies
+these on intervals of width $.001$ through $.448$.
+Homogeneity gives $k\partial_k\log N=1-r\partial_r\log N$.
+
+\subsection{Integrating the bounds}
+On the segment of \eqref{dir1} from $(r,k)$ to $(r+1,k+113)$,
+writing $m_0=\min(r,k)$ gives $.556m_0<N<10m_0$.
+Integration gains at least $1/(2000m_0^2)$, exceeding the
+two errors in \eqref{prec}. This proves \eqref{right}.
+
+For \eqref{left} let $y_0$ be the initial $y$.
+Throughout the rectangle $[r,r+1]\times[k-46,k+2]$ we have
+$m\le(1.5 k+1)/(k-46)<m(.30)$, hence $u<.30$.
+The log-derivative bounds give $.9y_0<y<1.1y_0$ since
+$2(46/1854+1/1803)<.06$. Integrate $D_{1,1}F$ from
+$(r,k-46)$ to $(r+1,k-45)$. Taylor expansion of $F$ in the
+column about $k$ for the two increments $-46,2$ with weights
+$1,23$ cancels the first derivative and costs at most
+$1104\cdot .57(1.1y_0)^3$, since $(46^2+23\cdot 2^2)/2=1104$.
+Including all endpoint errors, the left side of \eqref{left} is
+at least
+\[
+ 1.4(.9y_0)^2-1104\cdot.57(1.1y_0)^3
+       -48\cdot10^{-6}(1.1y_0)^2>y_0^2/4 .
+\]
+This completes the proof of Lemma~\ref{displacement}.
+
+\subsection{Reproducing the polynomial tests}
+For clarity, the following common product rule suffices to reproduce
+the longest part of the certificate without any special function
+library. With $m$ pairs of polynomials, use the sum
+\[
+ \mathcal S=\sum_{i=0}^m c_i
+ \prod_{0\le h<i} A_h\prod_{i\le h<m} B_h .
+\]
+In a binary split between $h$ and $h+1$, multiply the left subsum
+by the product of the missing $B$ factors and the right subsum by
+the product of the missing $A$ factors, and add. The two required
+instances follow by cancelling factorials.
+\begin{enumerate}
+\item For $v!B(v,l+2X)$ put $m=\lfloor v/2\rfloor$ and
+$p=(v+l+2)/2$. Use
+\[
+ c_i=\frac{v!}{(v-2i)!\,i!},\quad A_h=2X+l+h+1,\quad
+ B_h=(X+p-h)(X+p-v+h+1).
+\]
+Multiply $\mathcal S$ by $X+p-m$ for odd $v$.
+\item For $l!b_{n+X,l}$ with $l>0$ put $a=\lceil(l+2)/2\rceil$,
+$m=l+2-a$. Use
+\[
+ c_i=\binom{a+i}{m-i},\quad A_h=X+n-a-h-l,\quad B_h=X+n-a-h .
+\]
+Multiply $\mathcal S$ by $\prod_{h=m}^{l-1}(X+n-a-h)$.
+For $l=0$ the polynomial is $2$ in the required range.
+\end{enumerate}
+The resulting counts of strictly positive coefficients are
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Test and fixed index & Polynomials & Coefficients\\
+\midrule
+\eqref{right}, $r$ & 1,800 & 6,503,400\\
+\eqref{right}, $k$ & 1,802 & 6,907,066\\
+\eqref{left}, $r$ & 1,800 & 9,752,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts refer to the comparison polynomials after clearing
+denominators. No signs are inferred from the recorded digests.
+
+\clearpage
+\section{Exact checks of the normalization}\label{normal}
+These checks illustrate the definitions and are independent of
+the limiting arguments. With $v=2n-2-3k$ the integer formula in
+\cite{Spaced} is
+\[
+ b_{n,k}=\sum_{i=0}^{\lfloor v/2\rfloor}
+ \binom{(v+k+2)/2-i}{v-2i}\binom{k+i}i .
+\]
+The program \fl{exact.py} compares this identity with the binary
+words at lengths 2 through 14. For each spacing in Table~\ref{check},
+it uses rational comparisons to locate the first maximum and
+select the better neighbor. The monotonicity of the maximizing
+column in the spacing \cite{Spaced} permits a scan from the preceding
+spacing. If the quotient of the leaders is $1+p/q$, the program
+uses a ball enclosure of $\log(1+p/q)$, with $p/q$ itself supplied
+as an exact fraction before conversion. All intervals avoid their
+comparison thresholds. No tie occurs in this table.
+\begin{table}[h]
+\centering
+\caption{Unnormalized counts $L\m_{r,\sigma}(1/4)$.
+The last column gives the error in the leading phase formula
+at $j=1$, rounded to five decimal places.}
+\label{check}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $\sigma=1/4$ & $\sigma=1/2$ & $\sigma=3/4$
+ & $r^3G_{r,1}/\cst-\dist{U_r}$\\
+\midrule
+48   &1&9&13& 0.03251\\
+96   &3&10&24& 0.02090\\
+192  &6&19&48&$-0.01437$\\
+384  &4&28&81& 0.00389\\
+768  &6&37&148& 0.00242\\
+1024 &12&42&202&$-0.00288$\\
+1536 &12&52&269&$-0.00163$\\
+2048 &10&60&337& 0.00097\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The supplement \fl{constants.py} checks the two modular
+computations in the proof of irrationality and evaluates the
+rational derivatives at an isolating interval for $u$ using
+220-bit ball arithmetic. It gives
+\[
+ \begin{aligned}
+ v_0&=0.1093808465640666\ldots,&
+ \alpha&=0.8570614073252142\ldots,\\
+ B_0&=1.6184537943622938\ldots,&
+ \gamma&=2.6640112361102760\ldots,\\
+ \cst&=0.2898600769217575\ldots .
+ \end{aligned}
+\]
+The graphs in Figure~\ref{fig} use the inverse branches of
+$l$ and $u$. The numerical plots play no role in the proof of
+nonconstancy.
+\end{document}

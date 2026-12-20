@@ -1,0 +1,2 @@
+intervals 39 minimum margin 0.05186508488575635 max norm 1.305020992410608 depth 8
+Directional derivative and errors passed.

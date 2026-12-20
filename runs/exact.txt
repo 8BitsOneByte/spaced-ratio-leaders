@@ -1,0 +1,9 @@
+Binary controls passed at lengths 2 through 14.
+r 48 gaps 16 exact ties 0 counts [1, 9, 13] j=1 error [0.0325114 +/- 1.71e-8]
+r 96 gaps 32 exact ties 0 counts [3, 10, 24] j=1 error [0.0209008 +/- 6.23e-9]
+r 192 gaps 64 exact ties 0 counts [6, 19, 48] j=1 error [-0.0143733 +/- 4.97e-8]
+r 384 gaps 128 exact ties 0 counts [4, 28, 81] j=1 error [0.00388683 +/- 4.35e-9]
+r 768 gaps 256 exact ties 0 counts [6, 37, 148] j=1 error [0.00242248 +/- 1.57e-9]
+r 1024 gaps 341 exact ties 0 counts [12, 42, 202] j=1 error [-0.00287891 +/- 3.62e-9]
+r 1536 gaps 512 exact ties 0 counts [12, 52, 269] j=1 error [-0.00163191 +/- 3.69e-9]
+r 2048 gaps 682 exact ties 0 counts [10, 60, 337] j=1 error [0.000967923 +/- 1.80e-10]

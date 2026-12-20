@@ -1,0 +1,2 @@
+Symbolic identities and root isolation passed.
+Global runner-up controls: 820 exceptions: 0 []

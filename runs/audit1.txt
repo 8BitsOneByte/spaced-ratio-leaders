@@ -1,0 +1,45 @@
+shift113 3602 13410466
+left 1800 9752400
+distinct row triples 32623 3.47
+R k 1 replayed 3.48
+R k 2 replayed 3.49
+R r 3 replayed 3.49
+R k 3 replayed 3.5
+R r 4 replayed 3.5
+R k 4 replayed 3.51
+R r 5 replayed 3.51
+R k 5 replayed 3.52
+R r 11 replayed 3.52
+R k 11 replayed 3.53
+R r 12 replayed 3.54
+R k 12 replayed 3.55
+R r 35 replayed 3.56
+R k 35 replayed 3.58
+R r 104 replayed 3.61
+R k 104 replayed 3.66
+R r 257 replayed 3.77
+R k 257 replayed 3.98
+R r 532 replayed 4.69
+R k 532 replayed 5.77
+R r 901 replayed 7.53
+R k 901 replayed 9.92
+R r 1313 replayed 14.21
+R k 1313 replayed 18.91
+R r 1774 replayed 27.64
+R k 1774 replayed 37.03
+R r 1802 replayed 45.97
+R k 1802 replayed 55.96
+L r 3 replayed 55.98
+L r 4 replayed 55.98
+L r 5 replayed 55.98
+L r 11 replayed 55.99
+L r 12 replayed 55.99
+L r 35 replayed 55.99
+L r 104 replayed 56.04
+L r 257 replayed 56.37
+L r 532 replayed 58.2
+L r 901 replayed 64.06
+L r 1313 replayed 77.37
+L r 1774 replayed 101.42
+L r 1802 replayed 124.94
+All rows passed at 0, 1, 8. All requested full polynomial replays passed.
